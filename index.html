@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>NOL Card Balance Check</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec1313",
+            "primary-dark": "#c50f0f",
+            "background-light": "#f8f6f6",
+            "background-dark": "#221010",
+            "surface-light": "#ffffff",
+            "surface-dark": "#2d1a1a",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-300">
+  <!-- Header -->
+  <header
+    class="w-full bg-surface-light dark:bg-surface-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/30">
+          <span class="material-icons-round text-2xl">directions_bus</span>
+        </div>
+        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">NOL Check</span>
+      </div>
+      <nav class="flex items-center gap-6">
+        <a class="text-sm font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors"
+          href="#">Help &amp; Support</a>
+        <button
+          class="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-dark transition-colors">
+          <span class="material-icons-round text-lg">language</span>
+          <span>English</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <!-- Main Content -->
+  <main
+    class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-background-light dark:bg-background-dark relative overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-5">
+      <div class="absolute -top-[10%] -right-[10%] w-[50%] h-[50%] bg-primary rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-[10%] -left-[5%] w-[30%] h-[30%] bg-primary rounded-full blur-[100px]"></div>
+    </div>
+    <div class="w-full max-w-5xl grid lg:grid-cols-2 gap-8 items-start relative z-10">
+      <!-- Left Column: Input Form -->
+      <div class="space-y-6">
+        <div class="mb-8">
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-3">Check your balance instantly</h1>
+          <p class="text-gray-500 dark:text-gray-400 text-lg">Enter your NOL tag ID to view current balance, pending
+            credits, and expiry date.</p>
+        </div>
+        <div
+          class="bg-surface-light dark:bg-surface-dark rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 p-8">
+          <form action="#" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="nol-id">NOL Tag
+                ID</label>
+              <div class="relative">
+                <input aria-describedby="nol-id-help"
+                  class="block w-full pl-12 pr-4 py-4 rounded-xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary dark:focus:ring-primary sm:text-lg transition-all"
+                  id="nol-id" name="nol-id" placeholder="0123 4567 89" type="text" />
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <span class="material-icons-round text-gray-400">credit_card</span>
+                </div>
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                  <span class="material-icons-round text-green-500 opacity-0 transition-opacity"
+                    id="valid-icon">check_circle</span>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1" id="nol-id-help">
+                <span class="material-icons-round text-sm">info</span>
+                Located on the back of your card (10 or 14 digits).
+              </p>
+            </div>
+            <!-- Captcha Placeholder -->
+            <div
+              class="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-4 flex items-center justify-between border border-gray-200 dark:border-gray-700">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 border-2 border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800">
+                </div>
+                <span class="text-sm text-gray-600 dark:text-gray-300">I'm not a robot</span>
+              </div>
+              <img alt="Captcha Logo" class="h-8 w-8 opacity-50" data-alt="Small captcha security logo"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwoMyorkCUuiPJC5_nYMBt-RJTrYuERjgjB6s6MSgHYp5UFhsGVYS-bdp5A4cWmzLpbdoftw_Xk6V9rzQdXr40WfFtgndsSFCiS0QGBRnYF8_j18tJ_FGVQFgIXDpxPWV2WTa3HQryqnUnyKfycZ0tk-WonJf54cnkhzA0JOL_hDqnCeUP4PbPHmwk-ne5Wt15oiipMMLuBiLE_NmKJVyZWeg3a01zbO3VnK5WvLBEzA12BdW3sVeonE71HUVgI2ChnsEo4vxSJL4" />
+            </div>
+            <div id="error-container"
+              class="hidden mb-4 p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-xl text-red-600 dark:text-red-400 text-sm flex items-center gap-2">
+              <span class="material-icons-round">error</span>
+              <span id="error-message"></span>
+            </div>
+            <button
+              class="w-full flex items-center justify-center py-4 px-6 border border-transparent rounded-xl shadow-lg shadow-primary/20 text-base font-bold text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all transform active:scale-[0.98]"
+              type="submit">
+              Check Balance
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Right Column: Card Visualization & Results -->
+      <div class="space-y-6 lg:pl-8">
+        <!-- Card Visual -->
+        <div
+          class="relative w-full aspect-[1.586/1] rounded-2xl overflow-hidden shadow-2xl transform transition-transform hover:scale-[1.02] duration-300 group">
+          <div class="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-400 dark:from-gray-700 dark:to-gray-900">
+            <img alt="Abstract geometric card background"
+              class="w-full h-full object-cover opacity-80 mix-blend-overlay"
+              data-alt="Abstract subtle gradient pattern background for card"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp_-kM4_xiJzXu18BY_Bva_WKayUUOF8Q331Ce1E0pyB_zw_2x3KDcmUGxPhlBeacdIW0qjBeYpIyXK_ZJzNBkkeiJMPjA5nRvVZyh7ot-_C6T_pzQMa4X2H5KP0HzALIRTetHxnGcNzwOiw5N3GNRNgsFFdfMKbylvvRruZE-Y2sZ-NvodU7G7dbMtc6IIPbHvl81Vo30pnuU5iCamuV8fV7vSzTwMEiXzSxJv5BviJTJ8W33MXdL64K8KQeAGXFcnT9MP9KWMR8" />
+          </div>
+          <!-- Card Content Overlay -->
+          <div class="absolute inset-0 p-8 flex flex-col justify-between text-white">
+            <div class="flex justify-between items-start">
+              <div class="space-y-1">
+                <span class="text-xs uppercase tracking-widest font-bold opacity-80">NOL Silver Card</span>
+                <div class="w-12 h-8 bg-yellow-400/20 rounded border border-yellow-400/40 backdrop-blur-sm"></div>
+              </div>
+              <span class="material-icons-round text-4xl opacity-90">nfc</span>
+            </div>
+            <div class="space-y-4">
+              <div class="text-2xl font-mono tracking-widest text-shadow-sm">0123 4567 89</div>
+              <div class="flex justify-between items-end">
+                <div>
+                  <span class="text-xs uppercase opacity-70 block">Card Holder</span>
+                  <span class="font-medium">Guest User</span>
+                </div>
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md">
+                  <span class="material-icons-round">directions_subway</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Result Status (Simulated "Fetched" State) -->
+        <div id="result-section"
+          class="hidden bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 p-6 shadow-lg animate-fade-in-up">
+          <div class="flex items-center justify-between mb-6 pb-6 border-b border-gray-100 dark:border-gray-700">
+            <div>
+              <p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Current Balance</p>
+              <h2 id="balance-display" class="text-4xl font-bold text-primary">AED --.--</h2>
+            </div>
+            <div
+              class="h-12 w-12 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center">
+              <span class="material-icons-round">check</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-icons-round text-orange-500 text-sm">schedule</span>
+                <span
+                  class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 tracking-wider">Pending</span>
+              </div>
+              <p id="pending-display" class="text-lg font-bold text-gray-900 dark:text-white">AED --.--</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-icons-round text-gray-500 text-sm">event</span>
+                <span
+                  class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 tracking-wider">Expiry</span>
+              </div>
+              <p id="expiry-display" class="text-lg font-bold text-gray-900 dark:text-white">--/----</p>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700 flex justify-between items-center text-sm">
+            <span class="text-gray-500 dark:text-gray-400">Last updated: Just now</span>
+            <button class="text-primary hover:text-primary-dark font-medium flex items-center gap-1">
+              <span class="material-icons-round text-sm">history</span>
+              View History
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Features / Info Section -->
+  <section class="bg-white dark:bg-surface-dark py-12 border-t border-gray-100 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="flex gap-4 items-start">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+            <span class="material-icons-round text-2xl">security</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Secure Check</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+              Your card details are processed securely. We only use the Tag ID to fetch public balance information.
+            </p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="flex gap-4 items-start">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+            <span class="material-icons-round text-2xl">update</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Real-time Data</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+              Balances are updated instantly from the central transport network database.
+            </p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="flex gap-4 items-start">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+            <span class="material-icons-round text-2xl">smartphone</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Top-up Online</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+              Need more credit? Use the official mobile app or website to top up your card instantly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-background-light dark:bg-background-dark py-8 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        © 2023 Transport Authority. All rights reserved.
+      </p>
+      <div class="flex gap-6">
+        <a class="text-sm text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors"
+          href="privacy.html">Privacy Policy</a>
+        <a class="text-sm text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors"
+          href="terms.html">Terms of Service</a>
+        <a class="text-sm text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors"
+          href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
